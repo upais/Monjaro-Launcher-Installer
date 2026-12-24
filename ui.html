@@ -1,0 +1,210 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html{background:#0a1624;color:#eef6ff;font:16px Roboto,Arial,sans-serif}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 23% 0,#183650,transparent 73%);padding:0 3vw 14px}main{max-width:1500px;margin:auto}header,.bar,.head,footer,.controls,.row{display:flex;align-items:center}header{height:68px;border-bottom:1px solid #294157;font-size:22px;font-weight:700;letter-spacing:-.4px}.logo{width:39px;height:39px;margin-right:12px}svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}b,svg{color:#4ae1d2}.grow{flex:1}.ver{font-size:13px;letter-spacing:.6px;color:#a5c6da;font-weight:500;margin-left:12px}.bar{padding:14px 0}.signal{width:9px;height:9px;border-radius:50%;background:#809aae;margin:0 10px 0 1px}.signal.on{background:#46e6c5;box-shadow:0 0 10px #35cba1}small,p{color:#b3c9da}small{display:block;font-size:14px;margin-top:5px}button{background:#1b344a;color:#f2f8fd;font-family:inherit;font-size:16px;font-weight:600;min-height:46px;padding:10px 16px;border:1px solid #41617a;border-radius:11px;cursor:pointer;line-height:1.2}button:active{transform:scale(.98)}button:disabled{opacity:.46;cursor:default}button+button{margin-left:10px}button svg{margin-right:8px;width:19px;height:19px}.primary{background:#48e4d0;color:#042d32;border-color:#48e4d0}.cards,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:13px}.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:13px}article{padding:18px;background:linear-gradient(120deg,#213c56,#182c40);border:1px solid #345570;border-radius:17px;display:flex;flex-direction:column}article:first-child.feature{background:linear-gradient(115deg,#164751,#153146);border-color:#33988f}.tag{border-radius:20px;background:#194f54;color:#68f0d8;font-size:12px;font-weight:600;padding:5px 9px}.head{font-size:23px;font-weight:600}.head svg{margin-right:10px}p{margin:10px 0 16px;font-size:15px;line-height:1.38;overflow-wrap:anywhere}article p{flex:1}.pair p{margin:9px 0 0;font-size:14px}.pair button{width:100%}footer{margin-top:14px;padding:12px 0;border-top:1px solid #2a4359}.summary{font-size:16px;line-height:1.36;padding-right:12px;white-space:pre-line;overflow-wrap:anywhere}.ok{color:#6dedcf}.warn{color:#ffce8a}.bad{color:#ffb197}footer button{white-space:nowrap}.overlay{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:rgba(3,12,22,.86);display:flex;justify-content:center;align-items:center;z-index:5;padding:14px}.box{background:#142b40;width:680px;max-width:96vw;max-height:94vh;overflow:auto;padding:22px;border:1px solid #3a617a;border-radius:18px}.wide{width:1060px}h2{margin:0;font-size:22px}#detail{white-space:pre-line;font-size:17px;color:#d1e2ee}pre{padding:12px;background:#091827;max-height:55vh;min-height:22vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;color:#cfdfec;font:14px monospace}#saveInfo{overflow-wrap:anywhere}.row{justify-content:flex-end}[hidden]{display:none!important}
+@media(max-height:610px){header{height:54px}.bar{padding:10px 0}article{padding:13px}.head{font-size:20px}p{margin:7px 0 12px}footer{margin-top:10px;padding:9px 0}.pair{margin-top:10px}}
+@media(max-width:990px){body{padding:0 14px}button{font-size:14px;padding:9px}.head{font-size:19px}.tag{font-size:11px}article{padding:12px}header{font-size:19px}.bar{flex-wrap:wrap}.bar .grow{min-width:220px}.pair p{font-size:13px}}
+@media(max-width:730px){.cards,.pair{grid-template-columns:1fr}.bar .grow{min-width:80%;margin:0 0 10px}.controls{flex-wrap:wrap}.ver{font-size:11px}.head{font-size:20px}footer{flex-wrap:wrap}.summary{min-width:100%;margin-bottom:10px}}
+#clear{color:#ffafaa;border-color:#a95d61;background:#472a37}footer{flex-wrap:wrap}.summary{min-width:230px}
+.controls button{white-space:nowrap}
+@media(max-width:1180px){.bar{flex-wrap:wrap}.bar .grow{min-width:80%;margin-bottom:10px}.controls{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:8px}.controls button{margin:0;padding:9px 4px;white-space:normal;font-size:14px}}
+@media(max-width:760px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){header{flex-wrap:wrap;height:auto;padding:8px 0}}
+</style></head><body>
+<main>
+<header><svg viewBox="0 0 44 40" class="logo"><path stroke-width="3.5" d="M3 32V8l19 20L41 8v24M11 32V25m22 7V25"/></svg><span>Monjaro <b>Launcher Installer</b></span><div class="grow"></div><span class="ver">KX11　 /　 1.5</span></header>
+<div class="bar"><span class="signal" id="dot"></span><div class="grow"><strong id="status">Нет подключения</strong><small id="prop">Проверка ADB</small></div>
+<div class="controls"><button id="activate"><svg viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg>Активировать ADB</button><button id="connect">Подключиться к ADB</button><button id="check">Проверить Launcher</button><button id="engineering"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg>Инженерное меню</button></div></div>
+<div class="cards">
+<article class="feature"><div class="head"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>MOD v2<span class="grow"></span><span class="tag">Рекомендуется</span></div><p>Актуальные исправления и иконки от версии 2.0.</p><button class="primary" id="v2">Установить Launcher v2</button></article>
+<article><div class="head"><svg viewBox="0 0 24 24"><path d="M12 2 2 8l10 6 10-6zM2 12l10 6 10-6M2 16l10 6 10-6"/></svg>MOD v1</div><p>Версия 2.5 с иконками от версии 2.0.</p><button id="v1">Установить Launcher v1</button></article>
+<article><div class="head"><svg viewBox="0 0 24 24"><path d="M4 10L12 3l8 7v11h-6v-7h-4v7H4z"/></svg>Original 2.5</div><p>Версия 2.5 с переводом, без модификаций иконок.</p><button id="original">Установить Launcher Original 2.5</button></article>
+</div>
+<div class="pair">
+<article><button id="backup"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Сделать резервную копию текущего Launcher</button><p>Только для версий, которых нет в приложении. Файл /sdcard/Download/backup_launcher/Launcher3_backup.apk</p></article>
+<article><button id="restore"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l4 2"/></svg>Восстановить Launcher</button><p>Возврат из /sdcard/Download/backup_launcher/Launcher3_backup.apk в исходный раздел.</p></article>
+</div>
+<footer><div class="summary grow" id="summary" role="status">Подключитесь к ADB или выберите действие. Сначала проверьте резервную копию.</div><button id="clear">Очистить данные Launcher</button><button id="journal">Журнал</button></footer>
+</main>
+<div class="overlay" id="dialog" hidden><div class="box"><h2 id="question"></h2><p id="detail"></p><div class="row"><button id="cancel">Отмена</button><button class="primary" id="confirm">Продолжить</button></div></div></div>
+<div class="overlay" id="logs" hidden><div class="box wide"><div class="row"><h2 class="grow">Журнал операций</h2><button id="back">Закрыть</button></div><pre id="log"></pre><button id="save">Сохранить TXT</button><button id="copy">Копировать</button><small id="saveInfo"></small></div></div>
+<script>
+'use strict';
+const engine=/*ENGINE*/;
+const el=id=>document.getElementById(id), api=window.Tools;
+const choices=['v2','v1','original','backup','restore','clear'];
+let connected=false,busy=false,connecting=null,pending=null,buf='',decoder=new TextDecoder('utf-8'),seq=0,logText='',intent='',userClosed=false;
+const sleep=t=>new Promise(r=>setTimeout(r,t));
+const q=s=>"'"+String(s).replace(/'/g,"'\\''")+"'";
+const adbHelp='Нет связи с localhost:5555. Нажмите «Активировать ADB», затем откройте «Инженерное меню» и проверьте, включён ли ADB. Повторите подключение и подтвердите ключ при запросе. Если связи всё ещё нет, перезагрузите Android на ГУ.';
+try{logText=localStorage.getItem('log')||''}catch(e){}
+function log(s){
+ logText=(logText+new Date().toLocaleString()+'  '+s+'\n').slice(-90000);
+ try{localStorage.setItem('log',logText)}catch(e){}
+ el('log').textContent=logText;el('log').scrollTop=el('log').scrollHeight
+}
+function msg(t,cls){el('summary').textContent=t;el('summary').className='summary grow '+(cls||'')}
+function state(){
+ el('dot').className=connected?'signal on':'signal';
+ el('status').textContent=connected?'ADB подключён':connecting?'Подключение…':'Нет подключения';
+ el('connect').textContent=connected?'Отключиться':'Подключиться к ADB';
+ for(const id of choices.concat(['check','connect','activate','engineering','confirm']))el(id).disabled=busy
+}
+function readProp(write){
+ let v;try{v=api.property(write)||''}catch(e){v='!'+e}
+ el('prop').textContent=v==='on'?'Параметр ADB активирован':'Проверьте активацию ADB';
+ if(write){const s=v==='on'?'Параметр ADB включён. Доступность порта проверяется при подключении.':'Не удалось подтвердить активацию ADB. '+v;log(s);msg(s,v==='on'?'ok':'bad')}
+}
+el('engineering').onclick=()=>{
+ if(busy)return;
+ try{
+  const error=api.openEngineering();
+  if(error!=='')throw new Error(error||'Нет ответа от Android');
+  log('Запрошено открытие инженерного меню')
+ }catch(e){log('Инженерное меню · '+e);msg('Не удалось открыть инженерное меню. Откройте его вручную и проверьте, включён ли ADB.','bad')}
+};
+el('activate').onclick=()=>readProp(true);
+function close(){userClosed=true;try{api.disconnect()}catch(e){}connected=false;connecting=null;state()}
+function settleError(reason){
+ if(connecting){connecting.reject(new Error(reason));connecting=null}
+ if(pending){clearTimeout(pending.timer);pending.reject(new Error(reason));pending=null}
+}
+function pump(){
+ for(let i=0;i<60;i++){
+  let m;try{m=api.poll()}catch(e){settleError('Нет ответа от ADB');return}
+  if(!m)return;
+  if(m==='+'){if(connecting){connecting.resolve();connecting=null}continue}
+  if(m[0]==='@'){
+   const s=atob(m.slice(1)),b=new Uint8Array(s.length);for(let j=0;j<s.length;j++)b[j]=s.charCodeAt(j);
+   buf+=decoder.decode(b,{stream:true}).replace(/\r/g,'').replace(/\x1b\[[0-9;?]*[A-Za-z]/g,'');
+   if(pending){
+    const match=buf.match(new RegExp('\\n'+pending.mark+':([0-9]+)\\n'));
+    if(match){const p=pending;pending=null;clearTimeout(p.timer);
+     const out=buf.slice(0,match.index).split('\nBEGIN'+p.mark+'\n').pop().trim();buf='';p.resolve({rc:+match[1],out})}
+   }
+   if(buf.length>150000)buf=buf.slice(-100000);
+   continue
+  }
+  if(m[0]==='!'||m==='-'){
+   if(userClosed)continue;
+   if(m[0]==='!')log('ADB '+m.slice(1));
+   const reason=connected&&busy?'Связь потеряна во время операции. Не повторяйте запись. Проверьте состояние Launcher и режим / перед перезагрузкой.':adbHelp;
+   if(connected)msg(reason,'bad');settleError(reason);connected=false;state()
+  }
+ }
+}
+setInterval(pump,80);
+function send(s){if(!api.push(s))throw new Error('ADB не принял команду')}
+function cmd(s,timeout=120000){
+ const mark='MT'+Date.now().toString(36)+(++seq).toString(36);buf='';
+ return new Promise((resolve,reject)=>{
+ const timer=setTimeout(()=>{pending=null;reject(new Error('Время ожидания истекло. Проверьте состояние Launcher и раздела / перед повтором.'))},timeout);
+ pending={mark,resolve,reject,timer};
+ try{send("printf '\\nBEGIN%s\\n' "+mark+"; sh -c "+q(s)+"; _mt=$?; printf '\\n%s:%s\\n' "+mark+" \"$_mt\"\n")}catch(e){clearTimeout(timer);pending=null;reject(e)}
+ })
+}
+async function connect(){
+ if(connected)return;
+ msg('Подключение к localhost:5555…');log('Подключение к localhost:5555');userClosed=false;
+ try{
+ await new Promise((resolve,reject)=>{
+ const timer=setTimeout(()=>{connecting=null;reject(new Error(adbHelp))},25000);
+ connecting={resolve:()=>{clearTimeout(timer);resolve()},reject:e=>{clearTimeout(timer);reject(e)}};state();
+ try{const err=api.connect('localhost','5555');if(err){log('ADB '+err);connecting.reject(new Error(adbHelp))}}catch(e){connecting.reject(new Error(adbHelp))}
+ });
+ send('su\n');await sleep(350);
+ const uid=await cmd('id -u',12000);
+ if(uid.rc!==0||uid.out!=='0')throw new Error('Не получен root через su. Изменений нет.');
+ connected=true;log('Root подтверждён');state()
+ }catch(e){close();throw e}
+}
+function engineCommand(op){
+ if(choices.concat(['check','cancel_restore']).indexOf(op)<0)throw new Error('Неизвестное действие');
+ return 'p=$(pm path app.monjaro.launcherinstaller) || exit 80; p=${p#package:}; '+
+ 'f=$(mktemp /data/local/mli.XXXXXX) || exit 81; '+
+ 'dd if="$p" of="$f" bs=4096 skip='+engine.offset+' count='+engine.count+' 2>/dev/null && '+
+ 'h=$(sha256sum "$f") && [ "${h%% *}" = '+engine.sha+' ] && sh "$f" '+op+' "$p"; r=$?; rm -f "$f"; exit "$r"'
+}
+const first=(s,key)=>(s.split('\n').find(x=>x.indexOf(key+' ')===0)||'').slice(key.length+1);
+const labels={v2:'MOD v2',v1:'MOD v1',original:'Original 2.5'};
+const sums=/*SUMS*/;
+function describe(d){if(d==='787dc040db7d8ec7a339c01dfc8e310d8e8fcc098c9690bd5d22834240727b20')return 'MOD v2 (прежняя подпись)';if(d==='ae5174fa3283c61ce2b4722dcc00c75c388a159a87a444077e27f72c59b70169')return 'MOD v1 (прежняя подпись)';return labels[Object.keys(sums).find(k=>sums[k]===d)]||'другая сборка'}
+async function perform(op){
+ await connect();
+ msg(op==='check'?'Проверяю активный Launcher…':'Выполняю операцию. Оставьте приложение открытым и не выключайте ГУ.','warn');
+ log('Операция '+op);
+ const r=await cmd(engineCommand(op),300000),o=r.out;log(o+'\nКод выхода '+r.rc);
+ if(r.rc!==0||!/(^|\n)DONE$/.test(o)){
+ const faults=o.split('\n').filter(s=>s.startsWith('ERROR ')).map(s=>s.slice(6));
+ if(faults.length===1 && /^(Резервная копия не найдена|Не удалось проверить резервную копию)/.test(faults[0])){
+  msg(faults[0],'bad');return
+ }
+ throw new Error((faults.join('\n')||'Операция не подтверждена. Код '+r.rc+'. См. журнал.')+(first(o,'ROLLBACK')?' '+first(o,'ROLLBACK'):''))
+ }
+ if(first(o,'RESUME')){
+  intent='resume';
+  el('question').textContent='Восстановление не завершено';
+  el('detail').textContent='Системная версия уже восстановлена. Завершите установку сохранённого обновления или отмените восстановление. При отмене останется системная версия, а копия сохранится.';
+  el('confirm').textContent='Завершить восстановление';
+  el('confirm').style.background='';
+  el('cancel').textContent='Отменить восстановление';
+  el('dialog').hidden=false;
+  msg(first(o,'RESUME'),'warn');return
+ }
+ let text='';
+ const path=first(o,'PATH'),active=first(o,'ACTIVE'),copy=first(o,'COPY');
+ if(first(o,'PARTIAL'))text=first(o,'PARTIAL');
+ else if(first(o,'CANCELLED'))text=first(o,'CANCELLED');
+ else if(op==='check'){
+  text='Текущая версия · '+describe(active)+(path.startsWith('/data/app/')?' (обновление)':'')+(copy?' · Есть резервная копия':'');
+  if(first(o,'PAIR_OK'))text+=' · Восстановление подтверждено';
+  if(first(o,'MOUNT')!=='ro')text+=' · Требуется проверка. Откройте журнал.';
+ }else if(op==='clear')text='Настройки Launcher сброшены.';
+ else if(op==='backup')text=first(o,'BUILTIN')||'Резервная копия сохранена.';
+ else if(first(o,'RESTORED'))text='Launcher восстановлен.';
+ else if(first(o,'SAME'))text='Эта версия Launcher уже установлена.';
+ else if(first(o,'NEW'))text=op==='restore'?'Launcher восстановлен.':'Launcher '+labels[op]+' установлен.';
+ const extras=(op==='check'?['WARNING','REBOOT','CONTINUE']:['REBOOT','CONTINUE']).map(k=>first(o,k)).filter(Boolean);
+ msg([text].concat(extras).join('\n'),extras.length?'warn':'ok');return o
+}
+async function execute(op){
+ if(busy)return;busy=true;state();
+ try{return await perform(op)}catch(e){log(e.message);msg(e.message.includes('localhost')?e.message:'Операция не подтверждена. Не повторяйте её и не перезагружайте Android до проверки журнала.','bad')}
+ finally{busy=false;state()}
+}
+el('connect').onclick=()=>{if(connected){close();msg('Отключено');return}execute('check')};
+el('check').onclick=()=>execute('check');
+for(const op of choices)el(op).onclick=async()=>{
+ if(op==='backup'){
+  const output=await execute('check');
+  if(!output||first(output,'REBOOT'))return;
+  const active=first(output,'ACTIVE');
+  if(Object.values(sums).includes(active)){
+   const note=describe(active)+' уже есть в приложении. Создать резервную копию этой версии нельзя. Сохранённая копия не изменена.';
+   log(note);msg(note,'warn');return
+  }
+  if(!/^[a-f0-9]{64}$/.test(active)){msg('Не удалось определить текущую версию Launcher.','bad');return}
+ }
+ el('cancel').textContent='Отмена';intent=op;el('question').textContent=el(op).textContent;
+ el('confirm').textContent=op==='clear'?'Очистить':op==='restore'?'Восстановить':op==='backup'?'Сохранить':'Установить';
+ el('confirm').style.background=op==='clear'?'#ff928b':'';
+ el('detail').textContent=op==='backup'?'Сохранить текущий Launcher? Предыдущая копия будет заменена. Настройки и виджеты в копию не входят.':
+ op==='clear'?'Будут удалены настройки Launcher, расположение иконок и виджеты. Резервная копия их не вернёт. Отменить очистку нельзя.':
+ op==='restore'?'Вернуть Launcher из резервной копии в исходное место? Если потребуется перезагрузка, подождите 1 минуту после восстановления, затем перезагрузите Android.':
+ 'Установить '+labels[op]+'? Если текущей версии нет в приложении и копии ещё нет, она сохранится автоматически. После установки подождите 1 минуту, затем перезагрузите Android. Выполняйте установку только на стоянке.';
+ el('dialog').hidden=false
+};
+el('cancel').onclick=()=>{el('dialog').hidden=true;if(intent==='resume')return execute('cancel_restore')};
+el('confirm').onclick=()=>{el('dialog').hidden=true;return execute(intent==='resume'?'restore':intent)};
+el('journal').onclick=()=>{el('logs').hidden=false;el('log').scrollTop=el('log').scrollHeight};
+el('back').onclick=()=>el('logs').hidden=true;
+el('copy').onclick=()=>{el('saveInfo').textContent=api.copy(logText)?'Скопировано':'Ошибка копирования'};
+el('save').onclick=async()=>{
+ el('save').disabled=true;
+ try{
+ if(api.storageState()!=='granted'){api.askStorage();const end=Date.now()+90000;while(api.storageState()==='waiting'&&Date.now()<end)await sleep(300)}
+ const path=api.storageState()==='granted'&&api.saveTranscript(logText,'/sdcard/Download');
+ el('saveInfo').textContent=path?'Сохранено в '+path:'Не удалось записать TXT. Разрешите доступ к памяти или скопируйте журнал.'
+ }catch(e){el('saveInfo').textContent=e.message}finally{el('save').disabled=false}
+};
+state();readProp(false);log('Monjaro Launcher Installer 1.5');
+</script></body></html>
