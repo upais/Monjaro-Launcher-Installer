@@ -12,79 +12,140 @@
 
 Я проверял работу только на своем авто - дорест, 2023-2024г с прошивкой 2.0+ от ENCars. В теории, должно работать с любой 2.0+, но проверить не могу.
 
+# Скриншоты:
+До:
+<img width="1920" height="720" alt="Screenshot_20261224-173235" src="https://github.com/user-attachments/assets/f21e8b94-ab0d-49d7-9fe5-6ecbcb0df7ce" />
 
-# Если хочется в ручную, то через ADB:
+После:
+<img width="1920" height="720" alt="Screenshot_20261224-170135" src="https://github.com/user-attachments/assets/e1845ed3-2303-45a1-b6f9-2c1b589f0b9c" />
 
-=======================
-Обновление:
-=======================
+Приложение:
+<img width="1920" height="720" alt="Screenshot_20261224-173324" src="https://github.com/user-attachments/assets/427807bd-6936-4a9b-85f1-5118b6bb9381" />
 
-1) adb root
-2) adb remount
 
-3) # Заменяем APK
+# Установка Launcher MOD v2 через ADB
+
+### 1. Получаем root и перемонтируем раздел
+
+```bash
+adb root
+adb remount
+```
+
+### 2. Заменяем APK
+
+```bash
 adb push "Downloads/Monjaro_launcher_2.5/Launcher3_v2_5_MOD_v2.apk" \
   /system/priv-app/oneOS_Launcher3/oneOS_Launcher3.apk
+```
 
-4) # Восстанавливаем права и SELinux-контекст
+### 3. Восстанавливаем права и SELinux-контекст
+
+```bash
 adb shell chmod 644 /system/priv-app/oneOS_Launcher3/oneOS_Launcher3.apk
 adb shell chown 0:0 /system/priv-app/oneOS_Launcher3/oneOS_Launcher3.apk
 adb shell restorecon /system/priv-app/oneOS_Launcher3/oneOS_Launcher3.apk
+```
 
-5) # Проверка, используется ли лаунчер из /data/app
+### 4. Проверяем расположение Launcher
+
+```bash
 adb shell pm path com.android.launcher3
-Если вывод типа:
+```
+
+Если вывод содержит `/data/app/`, например
+
+```text
 package:/data/app/com.android.launcher3-.../base.apk
+```
 
-То выполняем:
+Выполняем
+
+```bash
 adb shell pm uninstall -k com.android.launcher3
+```
 
-Если вывод:
+Если вывод содержит системный путь
+
+```text
 package:/system/priv-app/oneOS_Launcher3/oneOS_Launcher3.apk
-То выполнять "adb shell pm uninstall -k com.android.launcher3" НЕ нужно.
+```
 
-6) # Сбрасываем записи на накопитель
+Команду удаления выполнять **не нужно**.
+
+### 5. Сбрасываем записи на накопитель
+
+```bash
 adb shell sync
+```
 
-7) # Перезагружаем устройство
+### 6. Перезагружаем Android
+
+```bash
 adb reboot
+```
 
-=======================
-Откат на оригинал:
-=======================
+---
 
-1) adb root
-2) adb remount
+# Откат на Original 2.5
 
-3) # Заменяем APK
+### 1. Получаем root и перемонтируем раздел
+
+```bash
+adb root
+adb remount
+```
+
+### 2. Возвращаем оригинальный APK
+
+```bash
 adb push "Downloads/Monjaro_launcher_2.5/Backups/Launcher3_original_2_5.apk" \
   /system/priv-app/oneOS_Launcher3/oneOS_Launcher3.apk
+```
 
-4) # Восстанавливаем права и SELinux-контекст
+### 3. Восстанавливаем права и SELinux-контекст
+
+```bash
 adb shell chmod 644 /system/priv-app/oneOS_Launcher3/oneOS_Launcher3.apk
 adb shell chown 0:0 /system/priv-app/oneOS_Launcher3/oneOS_Launcher3.apk
 adb shell restorecon /system/priv-app/oneOS_Launcher3/oneOS_Launcher3.apk
+```
 
-5) # Проверка, используется ли лаунчер из /data/app
+### 4. Проверяем расположение Launcher
+
+```bash
 adb shell pm path com.android.launcher3
-Если вывод типа:
-package:/data/app/com.android.launcher3-.../base.apk
+```
 
-То выполняем:
+Если активный APK находится в `/data/app/`, выполняем
+
+```bash
 adb shell pm uninstall -k com.android.launcher3
+```
 
-Если вывод:
-package:/system/priv-app/oneOS_Launcher3/oneOS_Launcher3.apk
-То выполнять "adb shell pm uninstall -k com.android.launcher3" НЕ нужно.
+Если указан системный путь `/system/priv-app/`, удаление выполнять **не нужно**.
 
-6) # Сбрасываем записи на накопитель
+### 5. Сбрасываем записи и перезагружаем Android
+
+```bash
 adb shell sync
-
-7) # Перезагружаем устройство
 adb reboot
+```
 
-=======================
-Выгрузить текущий:
-=======================
+---
 
+# Выгрузка текущего Launcher
+
+### Системный APK
+
+```bash
 adb pull /system/priv-app/oneOS_Launcher3/oneOS_Launcher3.apk ~/Downloads/
+```
+
+### Активный APK из /data/app
+
+Сначала получаем путь
+
+```bash
+adb shell pm path com.android.launcher3
+```
