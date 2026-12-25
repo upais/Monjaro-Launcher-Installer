@@ -152,3 +152,4 @@ adb pull /system/priv-app/oneOS_Launcher3/oneOS_Launcher3.apk ~/Downloads/
 ```bash
 adb shell pm path com.android.launcher3
 ```
+Затем используем полученный путь без префикса package:.
